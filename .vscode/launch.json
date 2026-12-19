@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "STM32 · 下载并调试 (ST-Link)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "preLaunchTask": "STM32: 构建 Debug",
+            "runToEntryPoint": "",
+            "breakAfterReset": false,
+            "liveWatch": { "enabled": true, "samplesPerSecond": 2 },
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/fly_control_stm.elf",
+            "armToolchainPath": "${workspaceFolder}/.tools/arm/bin",
+            "servertype": "openocd",
+            "serverpath": "${workspaceFolder}/.tools/openocd/bin/openocd.exe",
+            "searchDir": ["${workspaceFolder}", "${workspaceFolder}/.tools/openocd/openocd/scripts"],
+            "configFiles": ["openocd/stm32h743.cfg"],
+            "device": "STM32H743VIHx",
+            "svdFile": "${workspaceFolder}/.tools/svd/STM32H743.svd",
+            "rtos": "FreeRTOS"
+        },
+        {
+            "name": "STM32 · 附加调试 (不烧录)",
+            "type": "cortex-debug",
+            "request": "attach",
+            "liveWatch": { "enabled": true, "samplesPerSecond": 2 },
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/fly_control_stm.elf",
+            "armToolchainPath": "${workspaceFolder}/.tools/arm/bin",
+            "servertype": "openocd",
+            "serverpath": "${workspaceFolder}/.tools/openocd/bin/openocd.exe",
+            "searchDir": ["${workspaceFolder}", "${workspaceFolder}/.tools/openocd/openocd/scripts"],
+            "configFiles": ["openocd/stm32h743.cfg"],
+            "device": "STM32H743VIHx",
+            "svdFile": "${workspaceFolder}/.tools/svd/STM32H743.svd",
+            "rtos": "FreeRTOS"
+        }
+    ]
+}

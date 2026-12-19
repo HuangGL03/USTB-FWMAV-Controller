@@ -1,0 +1,93 @@
+{
+    "version": "2.0.0",
+    "options": { "cwd": "${workspaceFolder}" },
+    "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+    "problemMatcher": {
+        "owner": "arm-gcc",
+        "fileLocation": "absolute",
+        "pattern": {
+            "regexp": "^(.+?):(\\d+):(\\d+):\\s+(?:fatal )?(warning|error):\\s+(.*)$",
+            "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        }
+    },
+    "tasks": [
+        {
+            "label": "STM32: 配置 Debug",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/cmake/bin/cmake.exe",
+            "args": ["--preset", "Debug"],
+            "presentation": { "reveal": "silent" }
+        },
+        {
+            "label": "STM32: 构建 Debug",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/cmake/bin/cmake.exe",
+            "args": ["--build", "--preset", "Debug", "--parallel"],
+            "dependsOn": "STM32: 配置 Debug",
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "STM32: 重新构建 Debug",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/cmake/bin/cmake.exe",
+            "args": ["--build", "--preset", "Debug", "--clean-first", "--parallel"],
+            "dependsOn": "STM32: 配置 Debug"
+        },
+        {
+            "label": "STM32: 清理 Debug",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/cmake/bin/cmake.exe",
+            "args": ["--build", "--preset", "Debug", "--target", "clean"],
+            "dependsOn": "STM32: 配置 Debug"
+        },
+        {
+            "label": "STM32: 烧录 Debug",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/openocd/bin/openocd.exe",
+            "args": [
+                "-s", ".tools/openocd/openocd/scripts", "-f", "openocd/stm32h743.cfg",
+                "-c", "program build/Debug/fly_control_stm.elf verify reset exit"
+            ],
+            "dependsOn": "STM32: 构建 Debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 配置 Release",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/cmake/bin/cmake.exe",
+            "args": ["--preset", "Release"],
+            "presentation": { "reveal": "silent" }
+        },
+        {
+            "label": "STM32: 构建 Release",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/cmake/bin/cmake.exe",
+            "args": ["--build", "--preset", "Release", "--parallel"],
+            "dependsOn": "STM32: 配置 Release"
+        },
+        {
+            "label": "STM32: 烧录 Release",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/openocd/bin/openocd.exe",
+            "args": [
+                "-s", ".tools/openocd/openocd/scripts", "-f", "openocd/stm32h743.cfg",
+                "-c", "program build/Release/fly_control_stm.elf verify reset exit"
+            ],
+            "dependsOn": "STM32: 构建 Release",
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 检查 ST-Link 连接",
+            "type": "process",
+            "command": "${workspaceFolder}/.tools/openocd/bin/openocd.exe",
+            "args": [
+                "-s", ".tools/openocd/openocd/scripts", "-f", "openocd/stm32h743.cfg",
+                "-c", "init", "-c", "targets",
+                "-c", "echo [format {DBGMCU_IDCODE=0x%08x} [lindex [read_memory 0x5c001000 32 1] 0]]",
+                "-c", "echo [format {Flash: %d KiB} [lindex [read_memory 0x1ff1e880 16 1] 0]]",
+                "-c", "shutdown"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

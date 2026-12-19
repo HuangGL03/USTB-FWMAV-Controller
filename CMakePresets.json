@@ -1,0 +1,23 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "arm-gcc",
+            "hidden": true,
+            "generator": "Ninja",
+            "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "${presetName}",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        { "name": "Debug", "inherits": "arm-gcc", "displayName": "STM32 · Debug" },
+        { "name": "Release", "inherits": "arm-gcc", "displayName": "STM32 · Release" }
+    ],
+    "buildPresets": [
+        { "name": "Debug", "configurePreset": "Debug" },
+        { "name": "Release", "configurePreset": "Release" }
+    ]
+}

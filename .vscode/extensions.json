@@ -1,0 +1,10 @@
+{
+    "recommendations": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-vscode.cmake-tools",
+        "twxs.cmake",
+        "marus25.cortex-debug",
+        "spencerwmiles.vscode-task-buttons",
+        "ms-vscode.vscode-serial-monitor"
+    ]
+}

@@ -1,0 +1,62 @@
+{
+    "cmake.cmakePath": "${workspaceFolder}/.tools/cmake/bin/cmake.exe",
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": false,
+    "cmake.automaticReconfigure": false,
+    "clangd.path": "${workspaceFolder}/.tools/clangd/bin/clangd.exe",
+    "clangd.arguments": [
+        "--background-index",
+        "--completion-style=detailed",
+        "--header-insertion=never",
+        "-j=4"
+    ],
+    "files.associations": { "*.h": "c" },
+    "files.autoGuessEncoding": true,
+    "files.candidateGuessEncodings": ["utf8", "gbk"],
+    "files.exclude": { "**/.tools": true, "**/.cache": true },
+    "files.watcherExclude": {
+        "**/.tools/**": true,
+        "**/.cache/**": true,
+        "**/MDK-ARM/fly_control_stm/**": true
+    },
+    "search.exclude": {
+        "**/build/**": true,
+        "**/MDK-ARM/fly_control_stm/**": true
+    },
+    "terminal.integrated.env.windows": {
+        "PATH": "${workspaceFolder}/.tools/arm/bin;${workspaceFolder}/.tools/cmake/bin;${workspaceFolder}/.tools/ninja;${workspaceFolder}/.tools/openocd/bin;${workspaceFolder}/.tools/clangd/bin;${env:PATH}"
+    },
+    "VsCodeTaskButtons.showCounter": false,
+    "VsCodeTaskButtons.tasks": [
+        {
+            "label": "$(tools) 构建",
+            "task": "STM32: 构建 Debug",
+            "tooltip": "构建 Debug 固件 (Ctrl+Shift+B)"
+        },
+        {
+            "label": "$(sync) 重建",
+            "task": "STM32: 重新构建 Debug",
+            "tooltip": "清理并重新构建 Debug"
+        },
+        {
+            "label": "$(trash) 清理",
+            "task": "STM32: 清理 Debug",
+            "tooltip": "清理 Debug 构建产物"
+        },
+        {
+            "label": "$(cloud-download) 烧录",
+            "task": "STM32: 烧录 Debug",
+            "tooltip": "构建 Debug，经 ST-Link 烧录、校验并复位运行"
+        },
+        {
+            "label": "$(circuit-board) STM32",
+            "tooltip": "连接检查、CMake 配置与 Release 固件",
+            "tasks": [
+                { "label": "检查 ST-Link 连接", "task": "STM32: 检查 ST-Link 连接" },
+                { "label": "配置 Debug", "task": "STM32: 配置 Debug" },
+                { "label": "构建 Release", "task": "STM32: 构建 Release" },
+                { "label": "烧录 Release", "task": "STM32: 烧录 Release" }
+            ]
+        }
+    ]
+}

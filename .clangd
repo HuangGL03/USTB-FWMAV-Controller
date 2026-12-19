@@ -1,0 +1,17 @@
+# CMake on Windows can shorten the GCC executable to an 8.3 file name.
+# clangd must still parse the project as bare-metal Arm, including newlib.
+CompileFlags:
+  CompilationDatabase: build/Debug
+  Remove: [--specs=*]
+  Add:
+    - --target=arm-none-eabi
+    - -isystem
+    - ../../.tools/arm/arm-none-eabi/include/newlib-nano
+    - -isystem
+    - ../../.tools/arm/arm-none-eabi/include
+---
+# CubeMX keeps peripheral headers even when a board option disables the device.
+If:
+  PathMatch: Core/Src/.*\.c
+Diagnostics:
+  UnusedIncludes: None
