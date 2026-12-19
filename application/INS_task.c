@@ -158,7 +158,8 @@ static void compensate_bmi_yaw(uint32_t now)
         return;
     }
     last_comp_ms = now;
-    const float half = 0.005f * (INS_PI_F / 180.0f) * 0.5f;
+   /*0.000f可以修改为一个固定时间补偿值，如果Yaw一直往一个方向飘的话可以启用*/
+    const float half = 0.000f * (INS_PI_F / 180.0f) * 0.5f;
     const float w = cosf(half), z = sinf(half);
     float t0 = w * q0 - z * q3;
     float t1 = w * q1 - z * q2;
