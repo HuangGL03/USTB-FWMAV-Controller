@@ -10,6 +10,7 @@
 ## 快速开始
 
 Windows x64 需要 Git、PowerShell、VS Code 及可用的 `code.cmd`。首次使用请在 PowerShell 中执行下列命令。脚本下载约 650 MB 的工具包，校验后解压到工程内，编译 Debug 固件并配置 VS Code 的 `STM32` 配置文件。此步骤无需接板。
+可以使用agent辅助编译环境的构建，提示词如下：文件夹里有一个以keil为编译器的项目，现在我想将其转入到vscode环境下编程与开发，用的stm32h743单片机，想创建gcc开发环境，编辑器用vscode，编译器用arm-gcc交叉编译工具链，vsc里打算用clandg做语言服务器，构建工具用cmake，构建下载烧录需要做成vscode的task(装个task buttons插件task就可以变成底部菜单的图标)，烧录调试使用openocd，调试用图形化插件cortex-debug，设置好一个vscode里命名为STM32的配置环境，安装常用的插件和包
 
 ```powershell
 git clone https://github.com/HuangGL03/USTB-FWMAV-Controller.git
